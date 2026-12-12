@@ -23,6 +23,7 @@
     <meta property="og:image" content="https://superpet.com.ua/images/superPetLogo.png">
 
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 
     <script type="application/ld+json">
     {
@@ -35,7 +36,7 @@
       "telephone": "+380994894196",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "проспект Шевченка, 20",
+        "streetAddress": "проспект Шевченка",
         "addressLocality": "Полтава",
         "addressCountry": "UA"
       }
@@ -45,24 +46,26 @@
 <body>
     <div id="main-container">
         <header>
-            <div id="head-container">
-                <img id="baner-background" src="images/superPetBackground.png" alt="Фон Superpet">
-                <div id="logo_and_text">
-                    <div id="logo-container">
+            <img id="baner-background" src="images/superPetBackground.png" alt="Фон Superpet">
+            <div id="logo_and_text">
+                <div id="logo-container">
                     <img id="logo" src="images/logo.png" alt="Логотип Superpet">
-                    </div>
-                    <div id="main-text">
-                        <h1 id="text1">Виготовляємо ПЕТ пляшки на будь-який запит. Пресформу під ваші потреби</h1>
-                        <h2 class="text2">Ми створюємо сучасну ПЕТ-тару, від <b>0,3 до 6,0</b> літрів,яка допомагає вашому
+                </div>
+                <div id="main-text">
+                    <h1 id="text1">Виготовляємо ПЕТ пляшки на будь-який запит. Пресформу під ваші потреби</h1>
+                    <h2 class="text2">Ми створюємо сучасну ПЕТ-тару, від <b>0,3 до 6,0</b> літрів,яка допомагає вашому
                              продукту виглядати бездоганно та зберігати якість. Надійність, точність 
                             і масштаб - це основа нашого виробництва. Ми втілюємо ваші ідеї у форму,
                             яка працює на успіх вашого бізнесу.</h2>
 
-                    </div>
                 </div>
             </div>
 
-            <div id="telephone">
+              
+            
+        </header>
+        <div id = "telephone_and_cart">
+            <div id = "telephone">
                 <a id="telegram" href="https://t.me/SuperrPet">
                     <img class="icon" src="images/telegram.png" alt="Telegram">
                     <p class="tf">+38-099-489-41-96</p>
@@ -76,10 +79,16 @@
                     <p class="tf">+38-099-489-41-96</p>
                 </a>
             </div>
-        </header>
+            <div id = "cart">
+                <img id = "cart_img" src="images/korzina.png" alt="кошик">
+                <div id = "cart-count-container">
+                    <span id = "cart-count">0</span>
+                </div>
+            </div>
+        </div>
 
         <main>
-            <div class="foto">
+            <div class="foto" >
                 <img class="pet" src="images/pet05l.png" alt="Пластикова ПЕТ-пляшка об'ємом 0,5 л">
             </div>
             <div class="text">
@@ -92,6 +101,12 @@
                     Розмір упаковки: 82 на 84 на 22<br>
                     Об`єм: 0,152м<sup>3</sup></p>
             </div>
+            <div class="add_cart">
+                <button class="add-to-cart"
+                        type="button"
+                        data-product-id ="pet-05l">До кошика</button>
+            </div>
+
 
             <div class="foto">
                 <img class="pet" src="images/pet1l.png" alt="Пластикова ПЕТ-пляшка об'ємом 1 л">
@@ -105,6 +120,11 @@
                     Ціна вказана без урахування ковпачка<br>
                     Розмір упаковки: 77 на 78 на 26<br>
                      Об`єм: 0,156м<sup>3</sup></p>
+            </div>
+            <div class="add_cart">
+                <button class="add-to-cart"
+                        type="button"
+                        data-product-id="pet-1l">До кошика</button>
             </div>
 
             <div class="foto">
@@ -120,6 +140,11 @@
                     Розмір упаковки: 78 на 92 на 30<br>
                     Об`єм: 0,215м<sup>3</sup></p>
             </div>
+            <div class="add_cart">
+                <button class="add-to-cart"
+                        type="button"
+                        data-product-id="pet-15l">До кошика</button>
+            </div>
 
             <div class="foto">
                 <img class="pet" src="images/pet2l.png" alt="Пластикова ПЕТ-пляшка об'ємом 2 л">
@@ -133,6 +158,11 @@
                     Ціна вказана без урахування ковпачка<br>
                     Розмір упаковки: 78 на 94 на 33<br>
                     Об`єм: 0,242м<sup>3</sup></p>
+            </div>
+            <div class="add_cart">
+                <button class="add-to-cart"
+                        type="button"
+                        data-product-id="pet-2l">До кошика</button>
             </div>
 
             <div class="foto">
@@ -148,6 +178,11 @@
                     Розмір упаковки: 77 на 94 на 33<br>
                     Об`єм: 0,239м<sup>3</sup></p>
             </div>
+            <div class="add_cart">
+                <button class="add-to-cart"
+                        type="button"
+                        data-product-id="pet-3l">До кошика</button>
+            </div>
 
             <div class="foto">
                 <img class="pet" src="images/pet5l.png" alt="Пластикова ПЕТ-пляшка об'ємом 5 л">
@@ -162,6 +197,11 @@
                     Розмір упаковки: 75 на 93 на 33<br>
                     Об`єм: 0,230м<sup>3</sup> </p>
             </div>
+            <div class="add_cart">
+                <button class="add-to-cart"
+                        type="button"
+                        data-product-id="pet-5l">До кошика</button>
+            </div>
 
             <div class="foto">
                 <img class="pet" src="images/petCu05l.png" alt="Купольна пластикова пляшка об'ємом 0,5 л">
@@ -175,6 +215,11 @@
                     Ціна ОПТ : договірна<br>
                     Ціна вказана без урахування ковпачка</p>
             </div>
+            <div class="add_cart">
+                <button class="add-to-cart"
+                        type="button"
+                        data-product-id="petCu-05l">До кошика</button>
+            </div>
 
             <div class="foto">
                 <img class="pet" src="images/petCu1l.png" alt="Купольна пластикова пляшка об'ємом 1 л">
@@ -187,6 +232,11 @@
                     Ціна роздріб(коричнева): <span class="price">5.65 грн</span><br>
                     Ціна ОПТ : договірна<br>
                     Ціна вказана без урахування ковпачка </p>
+            </div>
+            <div class="add_cart">
+                <button class="add-to-cart"
+                        type="button"
+                        data-product-id="petCu1l">До кошика</button>
             </div>
 
             <div class="foto">
@@ -203,6 +253,11 @@
                     Розмір упаковки: 87 на 89 на 15<br>
                     Об`єм: 0,116м<sup>3</sup></p>
             </div>
+            <div class="add_cart">
+                <button class="add-to-cart"
+                        type="button"
+                        data-product-id="petTc-05l">До кошика</button>
+            </div>
 
             <div class="foto">
                 <img class="pet" src="images/petTc1l.png" alt="Циліндрична пластикова пляшка об'ємом 1 л">
@@ -217,6 +272,11 @@
                     Ціна вказана без урахування ковпачка<br>
                     Розмір упаковки: 88 на 86 на 19<br>
                     Об`єм: 0,144м<sup>3</sup> </p>
+            </div>
+            <div class="add_cart">
+                <button class="add-to-cart"
+                        type="button"
+                        data-product-id="petTc-1l">До кошика</button>
             </div>
         </main>
 

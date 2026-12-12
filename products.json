@@ -1,0 +1,85 @@
+[
+    {
+        "id": "pet-05l",
+        "name": "Пляшка ПЕТ 0.5л",
+        "image": "images/pet05l.png",
+        "prices": [
+            { "variant": "Основна", "value": 3.72 }
+        ]
+    },
+    {
+        "id": "pet-1l",
+        "name": "Пляшка ПЕТ 1л",
+        "image": "images/pet1l.png",
+        "prices": [
+            { "variant": "Основна", "value": 4.34 }
+        ]
+    },
+    {
+        "id": "pet-15l",
+        "name": "Пляшка ПЕТ 1.5л",
+        "image": "images/pet15l.png",
+        "prices": [
+            { "variant": "Основна", "value": 5.65 }
+        ]
+    },
+    {
+        "id": "pet-2l",
+        "name": "Пляшка ПЕТ 2л",
+        "image": "images/pet2l.png",
+        "prices": [
+            { "variant": "Основна", "value": 6.11 }
+        ]
+    },
+    {
+        "id": "pet-3l",
+        "name": "Пляшка ПЕТ 3л",
+        "image": "images/pet3l.png",
+        "prices": [
+            {"variant": "Основна","value": 7.95 }
+        ]
+    },
+    {
+        "id": "pet-5l",
+        "name": "Пляшка ПЕТ 5л",
+        "image": "images/pet5l.png",
+        "prices": [
+            { "variant": "Основна", "value": 13.82 }
+        ]
+    },
+    {
+        "id": "petCu-05l",
+        "name": "Пляшка ПЕТ купол 0,5л",
+        "image": "images/petCu05l.png",
+        "prices": [
+            { "variant": "Прозора", "value": 5.60 },
+            { "variant": "Коричнева", "value": 3.92 }
+        ]
+    },
+    {
+        "id": "petCu1l",
+        "name": "Пляшка ПЕТ купол 1л",
+        "image": "images/petCu1l.png",
+        "prices": [
+            { "variant": "Прозора", "value": 5.65 },
+            { "variant": "Коричнева", "value": 5.65 }
+        ]
+    },
+    {
+        "id": "petTc-05l",
+        "name": "Пляшка ПЕТ циліндр 0,5л",
+        "image": "images/petTc05l.png",
+        "prices": [
+            { "variant": "Прозора", "value": 5.96 },
+            { "variant": "Біла", "value": 5.96 }
+        ]
+    },
+    {
+        "id": "petTc-1l",
+        "name": "Пляшка ПЕТ циліндр 1л",
+        "image": "images/petTc1l.png",
+        "prices": [
+            { "variant": "Прозора", "value": 6.61 },
+            { "variant": "Біла", "value": 6.61 }
+        ]
+    }]
