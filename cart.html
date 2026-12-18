@@ -1,24 +1,50 @@
+
 <!DOCTYPE html>
 <html lang="uk">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
+
     <script src="script-cart.js" defer></script>
-    <title>cart</title>
+
+    <title>Superpet — Кошик</title>
 </head>
+
 <body>
-    <div id = "header-cart">
-    <h1 id="cart-main-text">Кошик</h1>
-    </div>
+
+    <!-- Заголовок кошика -->
+    <header id="header-cart">
+        <h1>Кошик</h1>
+    </header>
+
     <hr>
-    <div id = "main-cart">
 
-    </div>
+    <!-- Список товарів -->
+    <main id="main-cart" aria-live="polite">
+    </main>
+
+    <!-- Загальна сума та оформлення замовлення -->
     <div id="button-container">
-        <button id="place-an-order" type="button">Оформити</button>
+
+        <div id="cart-total-container">
+            <span>Разом до сплати:</span>
+            <strong id="cart-total">0.00 грн</strong>
+        </div>
+
+        <button id="place-an-order" type="button">
+            Оформити замовлення
+        </button>
+
     </div>
 
-    
 </body>
 </html>

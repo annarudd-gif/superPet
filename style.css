@@ -1,325 +1,1403 @@
 
-.montserrat-title {
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
+/* ==========================================
+   ОСНОВНІ НАЛАШТУВАННЯ
+========================================== */
+
+* {
+    box-sizing: border-box;
 }
 
 body {
     margin: 0;
+    font-family: "Montserrat", sans-serif;
+    color: #222222;
 }
 
-#main-container{
-position: relative;
-display: grid;
-grid-template-columns: 1fr;
-grid-template-rows: auto auto minmax(max-content, 1fr) auto;
+.montserrat-title {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
 }
 
-header{
+
+/* ==========================================
+   ОСНОВНА СТРУКТУРА САЙТУ
+========================================== */
+
+#main-container {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto minmax(max-content, 1fr) auto;
+}
+
+
+/* ==========================================
+   ШАПКА САЙТУ
+========================================== */
+
+header {
     position: relative;
     grid-column: 1;
     grid-row: 1;
 }
 
-#baner-background{
+#baner-background {
+    display: block;
     position: relative;
     z-index: 0;
-    display: block;
+
     width: 100%;
-}
-
-#logo_and_text{
-    padding: 5%;
-    position: absolute;
-    inset: 0;
-    box-sizing: border-box;
-    z-index: 1;
-    display: grid;
-    grid-template-rows: minmax(10px, 1fr) auto minmax(10px, 1fr);
-    grid-template-columns: minmax(10px, 30px) auto minmax(auto, 650px) minmax(40px, 1fr);
-    grid-gap: 2%;
-}
-
-#logo-container{
-    border-right: 7px solid rgb(37, 71, 158);
-    grid-row: 2;
-    grid-column: 2;
-}
-#logo{
-    width:25vw;
     height: auto;
 }
 
-#main-text{
+#logo_and_text {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    display: grid;
+
+    grid-template-rows:
+        minmax(10px, 1fr)
+        auto
+        minmax(10px, 1fr);
+
+    grid-template-columns:
+        minmax(10px, 30px)
+        minmax(150px, auto)
+        minmax(0, 650px)
+        minmax(40px, 1fr);
+
+    gap: 2%;
+    padding: 5%;
+}
+
+#logo-container {
+    grid-row: 2;
+    grid-column: 2;
+
+    border-right: 7px solid rgb(37, 71, 158);
+}
+
+#logo {
+    display: block;
+
+    width: min(25vw, 300px);
+    height: auto;
+}
+
+#main-text {
     grid-row: 2;
     grid-column: 3;
 
+    min-width: 0;
 }
 
-#text1{
+#text1 {
+    margin-top: 0;
+
     font-family: "Montserrat", sans-serif;
     font-weight: 700;
     font-style: normal;
+
     text-align: center;
-    font-size: 26px;
+    font-size: clamp(14px, 2vw, 26px);
+
     color: rgb(12, 34, 93);
 }
 
-.text2{
+.text2 {
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     font-style: normal;
-    font-size: 18px;
-    color: rgb(12, 34, 93);
 
+    font-size: clamp(11px, 1.4vw, 18px);
+
+    color: rgb(12, 34, 93);
 }
 
-#telephone_and_cart{
-    background-color: white;
+
+/* ==========================================
+   ПАНЕЛЬ КОНТАКТІВ ТА КОШИКА
+========================================== */
+
+#telephone_and_cart {
     position: sticky;
     top: 0;
-    padding:5px;
+    z-index: 10;
+
     grid-column: 1;
     grid-row: 2;
+
     display: grid;
-    grid-template-columns: auto minmax(min-content, max-content);
-    grid-template-rows: auto;
-    box-shadow: 2px 8px 10px rgba(0, 0, 0, 0.2);
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+
+    align-items: center;
+
+    padding: 8px 15px;
+
+    background-color: #ffffff;
+
+    box-shadow: 2px 8px 10px rgba(0, 0, 0, 0.12);
 }
 
-#telephone{
+#telephone {
     grid-column: 1;
+
     display: flex;
+    align-items: center;
     justify-content: space-evenly;
+
+    gap: 10px;
 }
 
-#cart{
+#viber,
+#telegram,
+#phone {
+    display: flex;
+    align-items: center;
+
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+
+    text-decoration: none;
+    color: #222222;
+}
+
+#telephone p {
+    margin: 0;
+}
+
+.icon {
+    width: 25px;
+    height: auto;
+
+    padding-right: 5px;
+}
+
+
+/* Кнопка переходу до кошика */
+
+#cart {
+    position: relative;
+    z-index: 0;
+
+    grid-column: 2;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    grid-column: 2;
+
+    cursor: pointer;
 }
 
-#cart_img{
-    padding-right: 80%;
-    width: 40px;
-}
-
-.icon{
-    width: 25px;
-    height: auto;
-    padding-right:5px ;
-}
-
-#viber, #telegram, #phone{
-    font-family: "Montserrat", sans-serif;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    color:black
-
-}
-
-main{
-    display: grid;
-    align-items: center;
-    grid-template-columns: auto auto auto;
-    grid-gap: 20px;
-}
-
-.foto{
-    place-self: center;
-    width: 20vw;
-    height: auto;
-}
-
-.pet{
+#cart_img {
     display: block;
+
+    width: 40px;
+    height: auto;
+}
+
+
+/* Кількість товарів у кошику */
+
+#cart-count-container {
+    position: absolute;
+    top: -2px;
+    right: 3px;
+    z-index: 1;
+
+    width: 20px;
+    height: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgb(255, 235, 59);
+    border-radius: 50%;
+}
+
+#cart-count {
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   КАТАЛОГ ТОВАРІВ
+========================================== */
+
+#catalog {
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+    padding: 25px 30px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Окрема картка товару */
+
+.card {
+    display: grid;
+
+    grid-template-columns:
+        170px
+        minmax(0, 1fr)
+        180px;
+
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 25px 20px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    transition: background-color 0.2s;
+}
+
+.card:hover {
+    background-color: #fafbfe;
+}
+
+
+/* Контейнер зображення */
+
+.foto {
+    width: 100%;
+    max-width: 170px;
+
+    justify-self: center;
+}
+
+.product-image {
+    display: block;
+
     width: 100%;
     height: auto;
+
     object-fit: contain;
 }
 
 
-.add-to-cart{
-    border-radius: 12px;
-    background-color: rgb(255, 235, 59);
-    width: 10vw;
-    height: 3vw;
-    border: 0;
-    font-size: 18px;
+/* Інформація про товар */
+
+.card .text {
+    min-width: 0;
+}
+
+.product-name {
+    margin: 0 0 12px;
+
     font-family: "Montserrat", sans-serif;
+    font-size: 21px;
     font-weight: 700;
-    color: black;
+
+    color: rgb(12, 34, 93);
+}
+
+.product-info {
+    margin: 0;
+
+    white-space: pre-line;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 500;
+
+    color: #747474;
+}
+
+
+/* Контейнер кнопки */
+
+.add_cart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ==========================================
+   КНОПКА ДОДАВАННЯ ДО КОШИКА
+========================================== */
+
+.add-to-cart {
+    width: 100%;
+    max-width: 170px;
+    min-height: 48px;
+
+    padding: 10px 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    background-color: rgb(255, 235, 59);
+    color: #000000;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
     cursor: pointer;
+
     transition:
         background-color 0.2s,
         transform 0.2s,
         box-shadow 0.2s;
 }
 
-.add-to-cart:hover{
-    background-color:rgb(241, 217, 0);
+.add-to-cart:hover {
+    background-color: rgb(241, 217, 0);
+
     transform: translateY(-2px);
+
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
 }
 
-.add-to-cart:active{
+.add-to-cart:active {
     transform: scale(0.97);
 }
 
-.add-to-cart.is-added{
+
+/* Стан кнопки, коли товар уже доданий */
+
+.add-to-cart.is-added {
     background-color: #bdbdbd;
-    color: #555;
-    
+    color: #555555;
 }
 
-.add-to-cart.is-added:hover{
-    background-color:#ababab;
+.add-to-cart.is-added:hover {
+    background-color: #ababab;
+
     transform: translateY(-2px);
+
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
 }
 
-#cart{
-    position: relative;
-    z-index: 0;
-}
 
-#cart-count-container{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 20px;
-    height: 20px;
-    position: absolute;
-    top: -2px;
-    right: +3px;
-    z-index: 1;
-    background-color:rgb(255, 235, 59);
-    border-radius: 50%;
-}
+/* ==========================================
+   ПІДВАЛ САЙТУ
+========================================== */
 
-#cart-count{
-   font-family: "Montserrat", sans-serif;
-   font-size: 12px;
-   font-weight: 500;
-}
+footer {
+    padding: 1%;
 
-footer{
-    padding:1%;
     background-color: #e3e1e1;
 }
 
-#header-cart{
+
+/* ==========================================
+   ЗАГОЛОВОК КОШИКА
+========================================== */
+
+#header-cart {
+    height: 70px;
+
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-#header-cart{
-    height: 70px;
-}
+#header-cart h1 {
+    margin: 0;
 
-#header-cart h1{
     font-family: "Montserrat", sans-serif;
-    font-size: 32;
+    font-size: 32px;
     font-weight: 700;
+
     color: rgb(12, 34, 93);
 }
 
-hr{
-    border: none;
+
+/* Розділювач */
+
+hr {
     height: 1px;
+
+    border: none;
+
     background-color: #dddddd;
 }
 
 
+/* ==========================================
+   ОСНОВНИЙ СПИСОК ТОВАРІВ У КОШИКУ
+========================================== */
 
-#button-container{
+#main-cart {
+    width: 100%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+    padding: 20px 30px;
+
     display: flex;
-    justify-content: flex-end;
-    padding-right: 2%;
-    
+    flex-direction: column;
 }
 
-#place-an-order{
-    height: 5vh;
-    width: 10vw;
-    background-color:rgb(255, 235, 59);
-    border: none;
-    border-radius:12px;
-    font-family: "Montserrat",sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    cursor: pointer;
 
-}
+/* Окрема картка товару */
 
-.cart-item{
+.cart-item {
     display: grid;
-    grid-template-columns: 1fr 3fr 1fr;
-    border-bottom: 1px #dddddd solid;
+
+    grid-template-columns:
+        170px
+        minmax(0, 1fr)
+        260px;
+
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 25px 20px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    transition: background-color 0.2s;
+}
+
+.cart-item:hover {
+    background-color: #fafbfe;
 }
 
 
+/* ==========================================
+   ЗОБРАЖЕННЯ ТОВАРУ В КОШИКУ
+========================================== */
 
-.image-in-cart{
-    grid-column: 1;
-    width: 15vw;
-    height: auto;
+.image-in-cart {
+    width: 150px;
+    max-height: 175px;
+
+    object-fit: contain;
+
+    justify-self: center;
 }
 
-.cart-product-name{
-    grid-column: 2;
+
+/* ==========================================
+   ІНФОРМАЦІЯ ПРО ТОВАР
+========================================== */
+
+.inf-container {
+    min-width: 0;
 }
 
-.container-by-counter{
-    padding-top:3% ;
-    grid-column: 3;
-    display: flex;
-    justify-content: space-evenly;
-}
 
-.buttons{
-    width: 60px;
-    height: 60px;
-    background-color: rgb(255, 235, 59);
+/* Назва товару */
+
+.cart-product-name {
+    margin: 0 0 12px;
+
     font-family: "Montserrat", sans-serif;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
+
+    color: rgb(12, 34, 93);
+}
+
+
+/* Опис товару */
+
+.inf {
+    margin: 0;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 500;
+
+    color: #747474;
+}
+
+
+/* ==========================================
+   ВАРТІСТЬ ОКРЕМОГО ТОВАРУ
+========================================== */
+
+.cart-product-price {
+    margin: 16px 0 0;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+
+    color: rgb(12, 34, 93);
+}
+
+
+/* ==========================================
+   ПРАВА КОЛОНКА ТОВАРУ
+========================================== */
+
+.container-column-3 {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 22px;
+}
+
+
+/* ==========================================
+   ЛІЧИЛЬНИК КІЛЬКОСТІ УПАКОВОК
+========================================== */
+
+.container-by-counter {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 9px;
+}
+
+
+/* ==========================================
+   ЗАГАЛЬНІ НАЛАШТУВАННЯ КНОПОК
+========================================== */
+
+.buttons {
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
     border: none;
     border-radius: 12px;
+
+    background-color: rgb(255, 235, 59);
+    color: rgb(12, 34, 93);
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+
     cursor: pointer;
-    align-items:flex-start;
-    padding: 8px 6px;
 
     transition:
         background-color 0.2s,
         transform 0.2s,
         box-shadow 0.2s;
-
 }
 
-.buttons:hover{
-    background-color:rgb(241, 217, 0);
+.buttons:hover {
+    background-color: rgb(241, 217, 0);
+
     transform: translateY(-2px);
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.13);
+}
+
+.buttons:active {
+    transform: scale(0.95);
+}
+
+
+/* Видимий фокус для клавіатурного керування */
+
+.buttons:focus-visible,
+.add-to-cart:focus-visible,
+#place-an-order:focus-visible {
+    outline: 2px solid rgb(12, 34, 93);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   ВІДОБРАЖЕННЯ КІЛЬКОСТІ
+========================================== */
+
+.product-counter {
+    width: 38px;
+    height: 42px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+
+    color: rgb(12, 34, 93);
+}
+
+
+/* ==========================================
+   КНОПКА ВИДАЛЕННЯ ТОВАРУ
+========================================== */
+
+.button-remove {
+    width: auto;
+    min-width: 85px;
+
+    padding: 0 13px;
+
+    background-color: #f1f2f5;
+    color: #555555;
+
+    font-size: 13px;
+}
+
+.button-remove:hover {
+    background-color: #f8dddd;
+    color: #a52a2a;
+}
+
+
+/* ==========================================
+   ПЕРЕМИКАЧ КРИШОК
+========================================== */
+
+.cap-switcher {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 18px;
+
+    background-color: #f7f8fc;
+
+    border: 1px solid #e5e8f0;
+    border-radius: 14px;
+}
+
+
+/* Заголовок перемикача */
+
+.zag {
+    margin: 0;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    color: rgb(12, 34, 93);
+}
+
+
+/* Контейнер варіантів */
+
+.variant-switcher {
+    display: flex;
+
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: 24px;
+}
+
+
+/* Окремий варіант */
+
+.variant-option {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 7px;
+
+    cursor: pointer;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+
+    color: #555555;
+
+    white-space: nowrap;
+}
+
+
+/* Круглі перемикачі */
+
+.variant-option input {
+    width: 21px;
+    height: 21px;
+
+    margin: 0;
+
+    accent-color: rgb(12, 34, 93);
+
+    cursor: pointer;
+}
+
+
+/* Фокус перемикачів */
+
+.variant-option input:focus-visible {
+    outline: 2px solid rgb(12, 34, 93);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   ПОВІДОМЛЕННЯ ПРО ПОРОЖНІЙ КОШИК
+========================================== */
+
+.empty-cart {
+    padding: 40px 15px;
+
+    text-align: center;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+
+    color: #747474;
+}
+
+
+/* ==========================================
+   ЗАГАЛЬНА СУМА ЗАМОВЛЕННЯ
+========================================== */
+
+#button-container {
+    display: flex;
+
+    justify-content: flex-end;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+    padding: 25px 2%;
+}
+
+
+/* Контейнер загальної суми */
+
+#cart-total-container {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 5px;
+
+    font-family: "Montserrat", sans-serif;
+
+    color: rgb(12, 34, 93);
+}
+
+
+/* Підпис загальної суми */
+
+#cart-total-container span {
+    font-size: 14px;
+    font-weight: 500;
+
+    color: #747474;
+}
+
+
+/* Значення загальної суми */
+
+#cart-total {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   КНОПКА ОФОРМЛЕННЯ ЗАМОВЛЕННЯ
+========================================== */
+
+#place-an-order {
+    width: 210px;
+    min-height: 48px;
+
+    padding: 10px 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    background-color: rgb(255, 235, 59);
+    color: rgb(12, 34, 93);
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+#place-an-order:hover {
+    background-color: rgb(241, 217, 0);
+
+    transform: translateY(-2px);
+
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
 }
 
-.buttons:active{
+#place-an-order:active {
     transform: scale(0.97);
 }
 
-.product-counter{
-    font-family: "Montserrat" sans-serif;
-    font-size: 20px;
-    font-weight: 600;
-    display:flex;
-    width:40px;
-    height: 60px;
-    align-items: center;
-    justify-content: center;
+
+/* ==========================================
+   АДАПТАЦІЯ ДЛЯ ПЛАНШЕТІВ
+========================================== */
+
+@media (max-width: 900px) {
+
+    /* Шапка сайту */
+
+    #logo_and_text {
+        grid-template-columns:
+            8px
+            minmax(100px, 0.8fr)
+            minmax(0, 1.5fr)
+            8px;
+
+        padding: 3%;
+    }
+
+    #logo-container {
+        border-right-width: 4px;
+    }
+
+    #logo {
+        width: min(20vw, 170px);
+    }
+
+    #text1 {
+        font-size: clamp(13px, 2vw, 20px);
+    }
+
+    .text2 {
+        font-size: clamp(10px, 1.4vw, 14px);
+    }
+
+
+    /* Каталог */
+
+    #catalog {
+        padding: 20px;
+    }
+
+    .card {
+        grid-template-columns:
+            120px
+            minmax(0, 1fr)
+            120px;
+
+        gap: 18px 16px;
+    }
+
+    .foto {
+        max-width: 160px;
+    }
+
+    .add-to-cart {
+        max-width: 120px;
+        font-size: 13px;
+    }
+
+
+    /* Кошик */
+
+    #main-cart {
+        padding: 15px 20px;
+    }
+
+    .cart-item {
+        grid-template-columns:
+            130px
+            minmax(0, 1fr)
+            220px;
+
+        gap: 18px;
+
+        padding: 20px 12px;
+    }
+
+    .image-in-cart {
+        width: 120px;
+        max-height: 150px;
+    }
+
+    .cart-product-name {
+        font-size: 19px;
+    }
+
+    .container-column-3 {
+        gap: 15px;
+    }
+
+    .container-by-counter {
+        gap: 6px;
+    }
+
+    .buttons {
+        width: 38px;
+        height: 38px;
+    }
+
+    .product-counter {
+        width: 32px;
+        height: 38px;
+        font-size: 16px;
+    }
+}
+
+
+/* ==========================================
+   АДАПТАЦІЯ ДЛЯ ТЕЛЕФОНІВ
+========================================== */
+
+@media (max-width: 600px) {
+
+    /* Шапка */
+
+    #logo_and_text {
+        grid-template-columns:
+            4px
+            minmax(75px, 0.7fr)
+            minmax(0, 1.5fr)
+            4px;
+
+        padding: 2%;
+        gap: 2%;
+    }
+
+    #logo-container {
+        border-right-width: 3px;
+    }
+
+    #logo {
+        width: clamp(65px, 19vw, 110px);
+    }
+
+    #text1 {
+        margin-bottom: 4px;
+        font-size: clamp(10px, 2.6vw, 15px);
+    }
+
+    .text2 {
+        margin-top: 4px;
+        font-size: clamp(8px, 1.9vw, 11px);
+        line-height: 1.3;
+    }
+
+
+    /* Панель контактів */
+
+    #telephone_and_cart {
+        padding: 7px 9px;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            35px;
+    }
+
+    #telephone {
+        gap: 5px;
+        justify-content: space-around;
+    }
+
+    #viber,
+    #telegram,
+    #phone {
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .icon {
+        width: 18px;
+        padding-right: 3px;
+    }
+
+    #cart_img {
+        width: 32px;
+    }
+
+    #cart-count-container {
+        width: 18px;
+        height: 18px;
+    }
+
+    #cart-count {
+        font-size: 10px;
+    }
+
+
+    /* Каталог */
+
+    #catalog {
+        padding: 15px 10px;
+    }
+
+    .card {
+        grid-template-columns:
+            minmax(65px, 0.8fr)
+            minmax(0, 2fr);
+
+        gap: 16px 10px;
+
+        padding: 16px 5px;
+    }
+
+    .foto {
+        width: 100%;
+        max-width: 100px;
+    }
+
+    .product-image {
+        max-height: 135px;
+        object-fit: contain;
+    }
+
+    .card .text {
+        min-width: 0;
+    }
+
+    .product-name {
+        font-size: 13px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    .product-info {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .card .add_cart {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+
+    .add-to-cart {
+        width: 100%;
+        max-width: 180px;
+
+        min-height: 38px;
+
+        padding: 5px 8px;
+
+        border-radius: 8px;
+
+        font-size: 11px;
+    }
+
+
+    /* Заголовок кошика */
+
+    #header-cart {
+        height: 60px;
+    }
+
+    #header-cart h1 {
+        font-size: 26px;
+    }
+
+
+    /* Список товарів */
+
+    #main-cart {
+        padding: 10px;
+    }
+
+    .cart-item {
+        grid-template-columns:
+            85px
+            minmax(0, 1fr);
+
+        gap: 12px;
+
+        padding: 16px 5px;
+    }
+
+    .image-in-cart {
+        width: 80px;
+        max-height: 120px;
+    }
+
+
+    /* Інформація про товар */
+
+    .cart-product-name {
+        margin-bottom: 8px;
+
+        font-size: 15px;
+
+        overflow-wrap: anywhere;
+    }
+
+    .inf {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .cart-product-price {
+        margin-top: 10px;
+        font-size: 16px;
+    }
+
+
+    /* Керування товаром */
+
+    .container-column-3 {
+        grid-column: 1 / -1;
+
+        flex-direction: row;
+
+        justify-content: space-between;
+        align-items: center;
+
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .container-by-counter {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .buttons {
+        width: 34px;
+        height: 34px;
+
+        border-radius: 9px;
+
+        font-size: 17px;
+    }
+
+    .button-remove {
+        width: auto;
+        min-width: 65px;
+
+        padding: 0 8px;
+
+        font-size: 11px;
+    }
+
+    .product-counter {
+        width: 27px;
+        height: 34px;
+
+        font-size: 15px;
+    }
+
+
+    /* Перемикач кришок */
+
+    .cap-switcher {
+        padding: 9px 10px;
+        gap: 8px;
+    }
+
+    .zag {
+        font-size: 12px;
+    }
+
+    .variant-switcher {
+        gap: 14px;
+    }
+
+    .variant-option {
+        gap: 5px;
+        font-size: 10px;
+    }
+
+    .variant-option input {
+        width: 19px;
+        height: 19px;
+    }
+
+
+    /* Загальна сума */
+
+    #button-container {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 15px;
+
+        padding: 20px 15px;
+    }
+
+    #cart-total-container {
+        align-items: flex-end;
+    }
+
+    #cart-total-container span {
+        font-size: 12px;
+    }
+
+    #cart-total {
+        font-size: 21px;
+    }
+
+
+    /* Кнопка оформлення */
+
+    #place-an-order {
+        width: 100%;
+        min-height: 44px;
+
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================
+   АДАПТАЦІЯ ДЛЯ ДУЖЕ МАЛИХ ЕКРАНІВ
+========================================== */
+
+@media (max-width: 390px) {
+
+    /* Панель контактів */
+
+    #telephone_and_cart {
+        padding: 6px;
+    }
+
+    #telephone {
+        gap: 3px;
+    }
+
+    #viber,
+    #telegram,
+    #phone {
+        font-size: 9px;
+    }
+
+    .icon {
+        width: 16px;
+    }
+
+
+    /* Каталог */
+
+    .card {
+        grid-template-columns:
+            70px
+            minmax(0, 1fr);
+
+        gap: 14px 6px;
+
+        padding: 12px 3px;
+    }
+
+    .foto {
+        max-width: 70px;
+    }
+
+    .product-image {
+        max-height: 115px;
+    }
+
+    .product-name {
+        font-size: 12px;
+    }
+
+    .product-info {
+        font-size: 9px;
+    }
+
+    .add-to-cart {
+        min-height: 34px;
+        font-size: 10px;
+    }
+
+
+    /* Кошик */
+
+    .cart-item {
+        grid-template-columns:
+            70px
+            minmax(0, 1fr);
+
+        gap: 9px;
+    }
+
+    .image-in-cart {
+        width: 68px;
+        max-height: 100px;
+    }
+
+    .cart-product-name {
+        font-size: 14px;
+    }
+
+    .inf {
+        font-size: 11px;
+    }
+
+    .cart-product-price {
+        font-size: 15px;
+    }
+
+
+    /* Лічильник */
+
+    .container-column-3 {
+        gap: 9px;
+    }
+
+    .container-by-counter {
+        gap: 4px;
+    }
+
+    .buttons {
+        width: 31px;
+        height: 31px;
+
+        font-size: 15px;
+    }
+
+    .button-remove {
+        min-width: 58px;
+        padding: 0 5px;
+
+        font-size: 10px;
+    }
+
+    .product-counter {
+        width: 24px;
+        height: 31px;
+
+        font-size: 14px;
+    }
+
+
+    /* Перемикач */
+
+    .cap-switcher {
+        padding: 8px;
+    }
+
+    .variant-switcher {
+        gap: 10px;
+    }
 }
